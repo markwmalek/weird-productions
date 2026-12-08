@@ -157,12 +157,27 @@ const windows = [
   },
   {
     number: 18,
-    title: 'All I Want for Christmas Is Everything',
+    title: 'The Bureau of Wishes',
     artist: 'Shelby Temples',
     handle: '@hewillnevergohungry',
     address: '117 E Main St.',
-    description: "Shelby's window is a love letter to the impossible magic of childhood Christmas, when a mountain of presents felt like everything you could ever need. Growing up teaches us that what we want most can't always be unwrapped, a thought both joyful and heartbreaking.",
+    description: 'Shelby, a Durham designer who finds romance in the unexpected, imagined a little bureau bursting at the seams with everyone\'s hopes and dreams. Tucked in the chaos is an invitation to put a wish of your own into words: something big, something small, something impossible, something you miss.',
   },
+];
+
+const galleryPhotos = [
+  { src: '/images/windows-2026/gallery/A7I09781.jpg', width: 1024, height: 683 },
+  { src: '/images/windows-2026/gallery/A7I09783.jpg', width: 1024, height: 1536 },
+  { src: '/images/windows-2026/gallery/A7I09787.jpg', width: 1024, height: 1536 },
+  { src: '/images/windows-2026/gallery/A7I09791.jpg', width: 1024, height: 1536 },
+  { src: '/images/windows-2026/gallery/A7I09792.jpg', width: 1024, height: 1536 },
+  { src: '/images/windows-2026/gallery/A7I09794.jpg', width: 1024, height: 1536 },
+  { src: '/images/windows-2026/gallery/A7I09796.jpg', width: 1024, height: 1536 },
+  { src: '/images/windows-2026/gallery/A7I09798.jpg', width: 1024, height: 1536 },
+  { src: '/images/windows-2026/gallery/A7I09801.jpg', width: 1024, height: 683 },
+  { src: '/images/windows-2026/gallery/A7I09803.jpg', width: 1024, height: 1536 },
+  { src: '/images/windows-2026/gallery/A7I09804.jpg', width: 1024, height: 1536 },
+  { src: '/images/windows-2026/gallery/A7I09805.jpg', width: 1024, height: 1536 },
 ];
 
 const windowCoordinates = {
@@ -270,6 +285,43 @@ export default function Windows() {
           <Text as="p" variant="bodyLg" className="windows__statement-text">
             Our Weird spin on the classic department-store holiday window. Twenty artists transformed 18 downtown Durham storefronts into playful, surprising displays made for anyone passing by.
           </Text>
+        </div>
+      </section>
+
+      <section className="windows__gallery" aria-labelledby="windows-gallery-title">
+        <div className="windows__gallery-inner">
+          <div className="windows__gallery-header">
+            <div>
+              <Text as="p" variant="label" className="windows__gallery-label">Through Aaron's lens</Text>
+              <Text as="h2" variant="h2" id="windows-gallery-title">A closer look at the windows.</Text>
+            </div>
+            <Text
+              as="a"
+              variant="bodySm"
+              className="windows__gallery-link"
+              href="https://visualsbyao.pixieset.com/weirdwindows2/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Photography by Aaron Oates <span aria-hidden="true">↗</span>
+            </Text>
+          </div>
+          <div className="windows__gallery-grid">
+            {galleryPhotos.map((photo, index) => (
+              <figure
+                key={photo.src}
+                className={`windows__gallery-photo ${photo.width > photo.height ? 'windows__gallery-photo--landscape' : ''}`}
+              >
+                <img
+                  src={photo.src}
+                  alt={`Weird Windows 2026 installation photographed by Aaron Oates, view ${index + 1}`}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                />
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
